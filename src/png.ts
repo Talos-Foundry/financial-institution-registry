@@ -1,4 +1,4 @@
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -33,6 +33,11 @@ function chunk(type: string, data: Uint8Array): Buffer {
  * Minimal 8-bit RGBA PNG encoder. Written by hand rather than pulled in as a
  * dependency so the generic icons this repository ships are produced by code
  * that is itself reviewable in-tree.
+ *
+ * Note that the exact output bytes depend on the zlib build doing the
+ * compressing, so re-rendering an icon on a different platform can produce a
+ * different file for identical pixels. Compare pixels via decodePng rather than
+ * comparing file bytes when you need to know whether an icon really changed.
  */
 export function encodePng(width: number, height: number, rgba: Uint8Array): Buffer {
   const stride = width * 4;
@@ -62,4 +67,76 @@ export function encodePng(width: number, height: number, rgba: Uint8Array): Buff
     chunk("IDAT", deflateSync(raw, { level: 9 })),
     chunk("IEND", new Uint8Array(0)),
   ]);
+}
+
+function paeth(a: number, b: number, c: number): number {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  return pb <= pc ? b : c;
+}
+
+export type DecodedPng = { width: number; height: number; rgba: Uint8Array };
+
+/**
+ * Decodes the 8-bit RGBA PNGs this repository produces back to raw pixels.
+ *
+ * Unlike compression, inflate and PNG unfiltering are fully specified, so this
+ * gives the same pixels on every platform. That is what makes it a sound basis
+ * for asserting that a committed icon still matches its source geometry.
+ */
+export function decodePng(bytes: Uint8Array): DecodedPng {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint32(16, false);
+  const height = view.getUint32(20, false);
+  const bitDepth = bytes[24];
+  const colourType = bytes[25];
+  const interlace = bytes[28];
+
+  if (bitDepth !== 8 || colourType !== 6) {
+    throw new Error(`unsupported PNG: bit depth ${bitDepth}, colour type ${colourType}`);
+  }
+  if (interlace !== 0) throw new Error("interlaced PNG is not supported");
+
+  const idat: Uint8Array[] = [];
+  for (let offset = 8; offset + 8 <= bytes.length; ) {
+    const length = view.getUint32(offset, false);
+    const type = Buffer.from(bytes.slice(offset + 4, offset + 8)).toString("latin1");
+    if (type === "IDAT") idat.push(bytes.slice(offset + 8, offset + 8 + length));
+    if (type === "IEND") break;
+    offset += 12 + length;
+  }
+
+  const raw = inflateSync(Buffer.concat(idat));
+  const bpp = 4;
+  const stride = width * bpp;
+  const rgba = new Uint8Array(stride * height);
+
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[y * (stride + 1)]!;
+    const from = y * (stride + 1) + 1;
+    const to = y * stride;
+
+    for (let i = 0; i < stride; i += 1) {
+      const x = raw[from + i]!;
+      const a = i >= bpp ? rgba[to + i - bpp]! : 0;
+      const b = y > 0 ? rgba[to - stride + i]! : 0;
+      const c = i >= bpp && y > 0 ? rgba[to - stride + i - bpp]! : 0;
+
+      let value: number;
+      switch (filter) {
+        case 0: value = x; break;
+        case 1: value = x + a; break;
+        case 2: value = x + b; break;
+        case 3: value = x + ((a + b) >> 1); break;
+        case 4: value = x + paeth(a, b, c); break;
+        default: throw new Error(`unknown PNG filter type ${filter} on row ${y}`);
+      }
+      rgba[to + i] = value & 0xff;
+    }
+  }
+
+  return { width, height, rgba };
 }

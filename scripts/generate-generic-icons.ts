@@ -39,3 +39,9 @@ writeFileSync(
 );
 
 console.log(`\ngenerate-generic-icons: ${entries.length} icons + manifest.json`);
+console.log(
+  "Note: compressed PNG bytes depend on the local zlib build, so re-running this\n" +
+    "on another platform can rewrite the files without changing a single pixel.\n" +
+    "`npm test` compares decoded pixels, so it will tell you whether the geometry\n" +
+    "actually changed. Only commit the churn if it did.",
+);

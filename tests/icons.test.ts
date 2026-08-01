@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sha256Bytes } from "../src/hash.ts";
-import { ICON_NAMES, ICON_SIZE, renderIconPng } from "../src/icons.ts";
+import { ICON_NAMES, ICON_SIZE, renderIcon, renderIconPng } from "../src/icons.ts";
 import { probeImage } from "../src/image.ts";
 import { PATHS } from "../src/paths.ts";
+import { decodePng } from "../src/png.ts";
 
 describe("generic icons", () => {
   it.each(ICON_NAMES)("renders %s as a square PNG", (name) => {
@@ -13,12 +14,23 @@ describe("generic icons", () => {
   });
 
   it.each(ICON_NAMES)("renders %s deterministically", (name) => {
-    expect(sha256Bytes(renderIconPng(name))).toBe(sha256Bytes(renderIconPng(name)));
+    expect(renderIcon(name)).toEqual(renderIcon(name));
   });
 
-  it.each(ICON_NAMES)("matches the committed %s.png", (name) => {
-    const committed = readFileSync(join(PATHS.assetsGeneric, `${name}.png`));
-    expect(sha256Bytes(renderIconPng(name))).toBe(sha256Bytes(committed));
+  // Compares pixels, not file bytes. zlib's compressed output varies between
+  // platforms and versions for identical input, so a byte comparison here would
+  // fail on any machine other than the one that last ran generate:icons, while
+  // telling us nothing about whether the icon actually changed.
+  it.each(ICON_NAMES)("matches the committed %s.png pixel for pixel", (name) => {
+    const decoded = decodePng(readFileSync(join(PATHS.assetsGeneric, `${name}.png`)));
+    expect(decoded.width).toBe(ICON_SIZE);
+    expect(decoded.height).toBe(ICON_SIZE);
+    expect(decoded.rgba).toEqual(renderIcon(name));
+  });
+
+  it("round-trips pixels through encode and decode", () => {
+    const rgba = renderIcon("bank");
+    expect(decodePng(renderIconPng("bank")).rgba).toEqual(rgba);
   });
 
   it("keeps every icon well inside the byte ceiling", () => {
