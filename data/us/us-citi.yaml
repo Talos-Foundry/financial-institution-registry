@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: us-citi
+countryCode: US
+institutionType: bank
+legalName: Citibank, National Association
+displayName: Citi
+aliases:
+  - Citibank
+regulatorIds:
+  - authority: FDIC
+    id: "7213"
+website: https://www.citi.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://banks.data.fdic.gov/bankfind-suite/bankfind/details/7213
+lastVerifiedAt: "2026-08-01"

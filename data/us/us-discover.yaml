@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: us-discover
+countryCode: US
+institutionType: bank
+legalName: Discover Bank
+displayName: Discover
+aliases:
+  - Discover Card
+regulatorIds:
+  - authority: FDIC
+    id: "5649"
+website: https://www.discover.com
+# Merged into Capital One, N.A. (FDIC cert 4297) effective 2025-05-18, FDIC
+# change code 223 "Merger - Without Assistance". No active FDIC-insured entity
+# named Discover remains. The Discover consumer card brand still operates, so
+# whether the app catalog should carry a preset for a live brand whose issuing
+# entity has merged is a product decision, not a registry one.
+status: merged
+successorId: us-capital-one
+logo: null
+sourceUrls:
+  - https://banks.data.fdic.gov/bankfind-suite/bankfind/details/5649
+lastVerifiedAt: "2026-08-01"

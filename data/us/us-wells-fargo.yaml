@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: us-wells-fargo
+countryCode: US
+institutionType: bank
+legalName: Wells Fargo Bank, National Association
+displayName: Wells Fargo
+aliases:
+  - Wells
+regulatorIds:
+  - authority: FDIC
+    id: "3511"
+website: https://www.wellsfargo.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://banks.data.fdic.gov/bankfind-suite/bankfind/details/3511
+lastVerifiedAt: "2026-08-01"

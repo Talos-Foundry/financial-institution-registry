@@ -37,6 +37,60 @@
       "brandId": null,
       "fallbackIcon": "card",
       "asset": null
+    },
+    {
+      "slug": "chase",
+      "type": "bank",
+      "name": "Chase",
+      "institutionId": "us-chase",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "bank-of-america",
+      "type": "bank",
+      "name": "Bank of America",
+      "institutionId": "us-bank-of-america",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "wells-fargo",
+      "type": "bank",
+      "name": "Wells Fargo",
+      "institutionId": "us-wells-fargo",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "capital-one",
+      "type": "bank",
+      "name": "Capital One",
+      "institutionId": "us-capital-one",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "citi",
+      "type": "bank",
+      "name": "Citi",
+      "institutionId": "us-citi",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "american-express",
+      "type": "credit_card",
+      "name": "American Express",
+      "institutionId": "us-american-express",
+      "brandId": null,
+      "fallbackIcon": "card",
+      "asset": null
     }
   ]
 }

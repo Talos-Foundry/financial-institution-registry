@@ -1,0 +1,22 @@
+schemaVersion: 1
+id: us-chase
+countryCode: US
+institutionType: bank
+# Legal name exactly as the FDIC register spells it.
+legalName: JPMorgan Chase Bank, National Association
+displayName: Chase
+aliases:
+  - JPMorgan Chase
+  - Chase Bank
+regulatorIds:
+  - authority: FDIC
+    id: "628"
+# FDIC lists jpmorganchase.com, the holding company. Consumers are directed to
+# chase.com, which is what belongs here per the source hierarchy.
+website: https://www.chase.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://banks.data.fdic.gov/bankfind-suite/bankfind/details/628
+lastVerifiedAt: "2026-08-01"
