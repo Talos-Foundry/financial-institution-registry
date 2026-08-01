@@ -1,0 +1,74 @@
+name: Request an institution
+description: Ask for a consumer bank, credit union, e-wallet, or card issuer to be added.
+labels: ["institution request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Coverage is curated, not comprehensive. Requests are most likely to be
+        accepted for institutions a lot of consumers actually hold accounts with
+        in PH, US, or GB.
+
+  - type: input
+    id: name
+    attributes:
+      label: Institution name
+      description: The name consumers would recognise.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options: ["Philippines (PH)", "United States (US)", "United Kingdom (GB)"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Retail bank
+        - Credit union or building society
+        - Consumer e-wallet
+        - Consumer card issuer
+    validations:
+      required: true
+
+  - type: input
+    id: register
+    attributes:
+      label: Regulator register entry
+      description: >
+        A link to the institution in its regulator's register — BSP, FDIC or
+        FinCEN, or the FCA register. Search results, Wikipedia, and aggregator
+        sites are not accepted as sources.
+      placeholder: https://register.fca.org.uk/...
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: Official website
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: >
+        Recent rebrands, mergers, or a legal name that disagrees with the
+        consumer-facing name are all worth mentioning.
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am not requesting a logo be added — brand assets are reviewed separately and an institution ships with a generic icon until its rights are established.
+          required: true

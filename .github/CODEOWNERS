@@ -1,0 +1,17 @@
+# Every change needs an owner review by default.
+*                       @joms-c
+
+# Provenance-critical paths. A reviewer here is confirming that facts trace to
+# an authoritative source and that any approved asset has recorded rights.
+/data/                  @joms-c
+/assets/                @joms-c
+/THIRD_PARTY_NOTICES.md @joms-c
+
+# Changing these changes what CI enforces for everyone.
+/config/                @joms-c
+/schemas/               @joms-c
+/.github/workflows/     @joms-c
+
+# TODO: replace the single owner with a reviewers team, and split brand-asset
+# approval onto a reviewer qualified to sign off on trademark use, before the
+# first branded asset is published.

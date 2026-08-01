@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "note": "Curated app-facing catalog. 'ready' entries are emitted into generated country packs; 'pending_verification' entries are the editorial backlog and are never emitted. A non-generic entry may only become 'ready' once its institutionId resolves to an active, fully verified record under data/. Preset 'type' is an app concept and does not have to match the record's institutionType (a building society is a 'bank' preset).",
+  "countries": {
+    "PH": {
+      "presets": [
+        { "slug": "cash", "type": "cash", "name": "Cash", "institutionId": null, "fallbackIcon": "cash", "generic": true, "state": "ready" },
+        { "slug": "gcash", "type": "ewallet", "name": "GCash", "institutionId": "ph-gcash", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "maya", "type": "ewallet", "name": "Maya", "institutionId": "ph-maya", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "maribank", "type": "bank", "name": "MariBank", "institutionId": "ph-maribank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "bdo", "type": "bank", "name": "BDO", "institutionId": "ph-bdo", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "landbank", "type": "bank", "name": "LANDBANK", "institutionId": "ph-landbank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "bpi", "type": "bank", "name": "BPI", "institutionId": "ph-bpi", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "metrobank", "type": "bank", "name": "Metrobank", "institutionId": "ph-metrobank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "unionbank", "type": "bank", "name": "UnionBank", "institutionId": "ph-unionbank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "security-bank", "type": "bank", "name": "Security Bank", "institutionId": "ph-security-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "rcbc", "type": "bank", "name": "RCBC", "institutionId": "ph-rcbc", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "pnb", "type": "bank", "name": "PNB", "institutionId": "ph-pnb", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "gotyme-bank", "type": "bank", "name": "GoTyme Bank", "institutionId": "ph-gotyme-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "cimb-bank", "type": "bank", "name": "CIMB Bank", "institutionId": "ph-cimb-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "china-bank", "type": "bank", "name": "China Bank", "institutionId": "ph-china-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" }
+      ]
+    },
+    "US": {
+      "presets": [
+        { "slug": "cash", "type": "cash", "name": "Cash", "institutionId": null, "fallbackIcon": "cash", "generic": true, "state": "ready" },
+        { "slug": "bank-account", "type": "bank", "name": "Bank Account", "institutionId": null, "fallbackIcon": "bank", "generic": true, "state": "ready" },
+        { "slug": "credit-card", "type": "credit_card", "name": "Credit Card", "institutionId": null, "fallbackIcon": "card", "generic": true, "state": "ready" },
+        { "slug": "chase", "type": "bank", "name": "Chase", "institutionId": "us-chase", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "bank-of-america", "type": "bank", "name": "Bank of America", "institutionId": "us-bank-of-america", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "wells-fargo", "type": "bank", "name": "Wells Fargo", "institutionId": "us-wells-fargo", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "capital-one", "type": "bank", "name": "Capital One", "institutionId": "us-capital-one", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "citi", "type": "bank", "name": "Citi", "institutionId": "us-citi", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "paypal", "type": "ewallet", "name": "PayPal", "institutionId": "us-paypal", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "venmo", "type": "ewallet", "name": "Venmo", "institutionId": "us-venmo", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "cash-app", "type": "ewallet", "name": "Cash App", "institutionId": "us-cash-app", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "american-express", "type": "credit_card", "name": "American Express", "institutionId": "us-american-express", "fallbackIcon": "card", "generic": false, "state": "pending_verification" },
+        { "slug": "discover", "type": "credit_card", "name": "Discover", "institutionId": "us-discover", "fallbackIcon": "card", "generic": false, "state": "pending_verification" }
+      ]
+    },
+    "GB": {
+      "presets": [
+        { "slug": "cash", "type": "cash", "name": "Cash", "institutionId": null, "fallbackIcon": "cash", "generic": true, "state": "ready" },
+        { "slug": "bank-account", "type": "bank", "name": "Bank Account", "institutionId": null, "fallbackIcon": "bank", "generic": true, "state": "ready" },
+        { "slug": "credit-card", "type": "credit_card", "name": "Credit Card", "institutionId": null, "fallbackIcon": "card", "generic": true, "state": "ready" },
+        { "slug": "barclays", "type": "bank", "name": "Barclays", "institutionId": "gb-barclays", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "hsbc-uk", "type": "bank", "name": "HSBC UK", "institutionId": "gb-hsbc-uk", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "lloyds", "type": "bank", "name": "Lloyds", "institutionId": "gb-lloyds", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "natwest", "type": "bank", "name": "NatWest", "institutionId": "gb-natwest", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "santander-uk", "type": "bank", "name": "Santander UK", "institutionId": "gb-santander-uk", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "nationwide", "type": "bank", "name": "Nationwide", "institutionId": "gb-nationwide", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "monzo", "type": "bank", "name": "Monzo", "institutionId": "gb-monzo", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "starling", "type": "bank", "name": "Starling", "institutionId": "gb-starling", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
+        { "slug": "revolut", "type": "ewallet", "name": "Revolut", "institutionId": "gb-revolut", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "american-express", "type": "credit_card", "name": "American Express", "institutionId": "gb-american-express", "fallbackIcon": "card", "generic": false, "state": "pending_verification" }
+      ]
+    }
+  }
+}

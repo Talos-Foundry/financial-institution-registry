@@ -1,0 +1,44 @@
+name: Correct existing data
+description: Report a wrong name, status, identifier, or source on a listed institution.
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the error could mislead a consumer — a wrong status, a wrong
+        regulator identifier, or one institution presented as another — report
+        it privately as a
+        [security advisory](https://github.com/Talos-Foundry/financial-institution-registry/security/advisories/new)
+        instead.
+
+  - type: input
+    id: record
+    attributes:
+      label: Registry id
+      placeholder: ph-example-bank
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the current field value and what it should be.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Authoritative source showing the correct value
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked that source
+      placeholder: 2026-08-01
+    validations:
+      required: true

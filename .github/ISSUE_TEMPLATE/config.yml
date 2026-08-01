@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a data-integrity or security problem privately
+    url: https://github.com/Talos-Foundry/financial-institution-registry/security/advisories/new
+    about: Use this for anything that could mislead a consumer, an impersonation risk, or a rights problem with a published asset. Do not open a public issue first.
+  - name: Read the provenance policy
+    url: https://github.com/Talos-Foundry/financial-institution-registry/blob/main/docs/provenance-policy.md
+    about: What counts as an authoritative source, and how brand-asset rights are handled.

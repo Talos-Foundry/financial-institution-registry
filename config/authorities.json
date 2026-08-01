@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "note": "Authority codes a record may cite in regulatorIds, scoped by country. Wallets and card issuers that no bank regulator supervises must cite the most appropriate official registration here plus their own official site. idPattern is deliberately permissive; tighten it only with evidence of the real identifier format.",
+  "authorities": {
+    "PH": [
+      {
+        "code": "BSP",
+        "name": "Bangko Sentral ng Pilipinas",
+        "covers": ["bank", "wallet", "card_issuer"],
+        "registerUrl": "https://www.bsp.gov.ph/SitePages/FinancialStability/DirBanksFIList.aspx",
+        "note": "Supervises banks and, through its e-money issuer and operator of payment system licences, the major consumer wallets."
+      },
+      {
+        "code": "PDIC",
+        "name": "Philippine Deposit Insurance Corporation",
+        "covers": ["bank"],
+        "registerUrl": "https://www.pdic.gov.ph/list-of-banks",
+        "note": "Deposit insurance membership. Corroborating source, not a substitute for BSP."
+      },
+      {
+        "code": "CDA",
+        "name": "Cooperative Development Authority",
+        "covers": ["credit_union"],
+        "registerUrl": "https://cda.gov.ph/",
+        "note": "Philippine cooperatives, including credit cooperatives, are registered with the CDA rather than the BSP."
+      },
+      {
+        "code": "SEC-PH",
+        "name": "Securities and Exchange Commission (Philippines)",
+        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "registerUrl": "https://www.sec.gov.ph/",
+        "note": "Corporate registration. Establishes the legal entity, not financial supervision."
+      }
+    ],
+    "US": [
+      {
+        "code": "FDIC",
+        "name": "Federal Deposit Insurance Corporation",
+        "covers": ["bank"],
+        "registerUrl": "https://banks.data.fdic.gov/bankfind-suite/",
+        "idPattern": "^[0-9]{1,6}$",
+        "note": "FDIC certificate number. Primary source for US insured banks."
+      },
+      {
+        "code": "NCUA",
+        "name": "National Credit Union Administration",
+        "covers": ["credit_union"],
+        "registerUrl": "https://mapping.ncua.gov/",
+        "idPattern": "^[0-9]{1,5}$",
+        "note": "NCUA charter number. Required before any US credit union enters the curated pack."
+      },
+      {
+        "code": "OCC",
+        "name": "Office of the Comptroller of the Currency",
+        "covers": ["bank", "card_issuer"],
+        "registerUrl": "https://apps.occ.gov/CAAS_CATS/",
+        "idPattern": "^[0-9]{1,6}$",
+        "note": "National bank charter number."
+      },
+      {
+        "code": "FRB",
+        "name": "Federal Reserve Board (NIC)",
+        "covers": ["bank", "card_issuer"],
+        "registerUrl": "https://www.ffiec.gov/npw",
+        "idPattern": "^[0-9]{1,10}$",
+        "note": "RSSD identifier. Useful for holding-company structure."
+      },
+      {
+        "code": "FINCEN",
+        "name": "Financial Crimes Enforcement Network",
+        "covers": ["wallet"],
+        "registerUrl": "https://www.fincen.gov/msb-registrant-search",
+        "idPattern": "^[0-9]{5,20}$",
+        "note": "Money services business registration. The appropriate federal citation for consumer wallets that are not banks."
+      },
+      {
+        "code": "NMLS",
+        "name": "Nationwide Multistate Licensing System",
+        "covers": ["wallet", "card_issuer"],
+        "registerUrl": "https://nmlsconsumeraccess.org/",
+        "idPattern": "^[0-9]{1,7}$",
+        "note": "State money transmitter licensing. Corroborates FinCEN registration for wallets."
+      }
+    ],
+    "GB": [
+      {
+        "code": "FCA",
+        "name": "Financial Conduct Authority",
+        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "registerUrl": "https://register.fca.org.uk/",
+        "idPattern": "^[0-9]{4,7}$",
+        "note": "Firm Reference Number. Covers banks, building societies, credit unions, e-money institutions, and consumer credit firms."
+      },
+      {
+        "code": "PRA",
+        "name": "Prudential Regulation Authority",
+        "covers": ["bank", "credit_union"],
+        "registerUrl": "https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate",
+        "idPattern": "^[0-9]{4,7}$",
+        "note": "Dual-regulated deposit takers. Shares the FCA firm reference number."
+      },
+      {
+        "code": "CH",
+        "name": "Companies House",
+        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "registerUrl": "https://find-and-update.company-information.service.gov.uk/",
+        "idPattern": "^[A-Z0-9]{8}$",
+        "note": "Company registration number. Establishes the legal entity, not financial supervision."
+      }
+    ]
+  }
+}

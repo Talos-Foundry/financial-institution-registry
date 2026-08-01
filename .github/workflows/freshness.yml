@@ -1,0 +1,28 @@
+name: freshness
+
+# Advisory only. Verification dates age on their own, so this must never be the
+# reason an unrelated pull request fails; the hard limit is enforced by the
+# validate workflow instead.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Report aging records
+        run: npm run freshness | tee "$GITHUB_STEP_SUMMARY"

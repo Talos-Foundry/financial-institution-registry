@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Release staging output. Release artifacts are built from a clean checkout,
+# never committed. Generated country packs under generated/ ARE committed.
+release/
+
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example

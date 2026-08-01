@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "countries": {
+    "PH": {
+      "name": "Philippines",
+      "locale": "en-PH",
+      "currency": { "code": "PHP", "symbol": "₱", "minorUnitDigits": 2 },
+      "defaultTimezone": "Asia/Manila"
+    },
+    "US": {
+      "name": "United States",
+      "locale": "en-US",
+      "currency": { "code": "USD", "symbol": "$", "minorUnitDigits": 2 },
+      "defaultTimezone": "America/New_York"
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "locale": "en-GB",
+      "currency": { "code": "GBP", "symbol": "£", "minorUnitDigits": 2 },
+      "defaultTimezone": "Europe/London"
+    }
+  }
+}

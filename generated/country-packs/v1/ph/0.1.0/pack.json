@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "0.1.0",
+  "generatedAt": "2026-08-01T00:00:00.000Z",
+  "countryCode": "PH",
+  "locale": "en-PH",
+  "currency": {
+    "code": "PHP",
+    "symbol": "₱",
+    "minorUnitDigits": 2
+  },
+  "defaultTimezone": "Asia/Manila",
+  "accountPresets": [
+    {
+      "slug": "cash",
+      "type": "cash",
+      "name": "Cash",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "cash",
+      "asset": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "0.1.0",
+  "generatedAt": "2026-08-01T00:00:00.000Z",
+  "countryCode": "GB",
+  "locale": "en-GB",
+  "currency": {
+    "code": "GBP",
+    "symbol": "£",
+    "minorUnitDigits": 2
+  },
+  "defaultTimezone": "Europe/London",
+  "accountPresets": [
+    {
+      "slug": "cash",
+      "type": "cash",
+      "name": "Cash",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "cash",
+      "asset": null
+    },
+    {
+      "slug": "bank-account",
+      "type": "bank",
+      "name": "Bank Account",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "credit-card",
+      "type": "credit_card",
+      "name": "Credit Card",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "card",
+      "asset": null
+    }
+  ]
+}

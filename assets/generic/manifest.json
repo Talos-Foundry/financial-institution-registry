@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "note": "Original works by Talos Foundry, released under CC BY 4.0 with the registry data. Consuming apps bundle these and use them whenever a preset has no approved brand asset.",
+  "size": 128,
+  "icons": [
+    {
+      "name": "cash",
+      "path": "assets/generic/cash.png",
+      "sha256": "5bf9a3fee11981c5ee4470720212a7ce15d64fbe6f09dfa8e14f1334cbf8c3c8",
+      "mimeType": "image/png",
+      "byteLength": 591,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "name": "bank",
+      "path": "assets/generic/bank.png",
+      "sha256": "da7fdbec0e44e28e336ea42cf1a034d26bb217a55ecdfa3dbeeb38011d33fb52",
+      "mimeType": "image/png",
+      "byteLength": 518,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "name": "wallet",
+      "path": "assets/generic/wallet.png",
+      "sha256": "cd1a7358b2dd10cd8a43dc76140acc9a538c77bc030ffc4a6cbbedafe5b865ca",
+      "mimeType": "image/png",
+      "byteLength": 625,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "name": "card",
+      "path": "assets/generic/card.png",
+      "sha256": "a06e1d5c43961621e81177878e325cac597d3769827634409de01d6e9951bb92",
+      "mimeType": "image/png",
+      "byteLength": 517,
+      "width": 128,
+      "height": 128
+    }
+  ]
+}

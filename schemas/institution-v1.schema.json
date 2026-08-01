@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Talos-Foundry/financial-institution-registry/schemas/institution-v1.schema.json",
+  "title": "InstitutionV1",
+  "description": "One reviewable source record describing a single consumer financial institution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "countryCode",
+    "institutionType",
+    "legalName",
+    "displayName",
+    "aliases",
+    "regulatorIds",
+    "website",
+    "status",
+    "successorId",
+    "logo",
+    "sourceUrls",
+    "lastVerifiedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "description": "Stable kebab-case identifier namespaced by country. Never changes when the display name changes.",
+      "type": "string",
+      "pattern": "^(ph|us|gb)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "countryCode": {
+      "enum": ["PH", "US", "GB"]
+    },
+    "institutionType": {
+      "enum": ["bank", "credit_union", "wallet", "card_issuer"]
+    },
+    "legalName": {
+      "description": "Registered legal entity name exactly as it appears in the authoritative source.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "displayName": {
+      "description": "Consumer-facing name as the institution presents itself.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "regulatorIds": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authority", "id"],
+        "properties": {
+          "authority": {
+            "description": "Authority code declared in config/authorities.json.",
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,15}$"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 300
+    },
+    "status": {
+      "enum": ["active", "inactive", "merged"]
+    },
+    "successorId": {
+      "description": "Required when status is merged. Points at the surviving institution record.",
+      "type": ["string", "null"],
+      "pattern": "^(ph|us|gb)-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "logo": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "sourcePath",
+        "outputPath",
+        "sha256",
+        "mimeType",
+        "byteLength",
+        "width",
+        "height",
+        "sourceUrl",
+        "rightsStatus",
+        "rightsNote"
+      ],
+      "properties": {
+        "sourcePath": {
+          "description": "Repository-relative path under assets/source/. No absolute paths, no traversal.",
+          "type": "string",
+          "pattern": "^assets/source/(ph|us|gb)/[a-z0-9][a-z0-9._-]*\\.(png|webp|jpg|jpeg)$",
+          "maxLength": 200
+        },
+        "outputPath": {
+          "description": "Path inside a generated country pack. Must stay within the pack's assets directory.",
+          "type": "string",
+          "pattern": "^assets/[a-z0-9][a-z0-9._-]*\\.(png|webp|jpg|jpeg)$",
+          "maxLength": 200
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mimeType": {
+          "enum": ["image/png", "image/webp", "image/jpeg"]
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024
+        },
+        "sourceUrl": {
+          "description": "Where the asset was obtained. Press kit, brand page, or written permission record.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 500
+        },
+        "rightsStatus": {
+          "description": "Only 'approved' assets may be emitted into a generated country pack.",
+          "enum": ["approved", "permission_required", "generic_only"]
+        },
+        "rightsNote": {
+          "description": "Concise record of why this rights status applies.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        }
+      }
+    },
+    "sourceUrls": {
+      "description": "Authoritative regulator or government sources establishing existence and status.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://",
+        "maxLength": 500
+      }
+    },
+    "lastVerifiedAt": {
+      "description": "ISO YYYY-MM-DD date the record was last manually verified against its sources.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "note": "Deterministic knobs the validator enforces. Changing any of these changes CI behaviour, so they live in review-gated config rather than in script bodies.",
+  "freshness": {
+    "hardFailDays": 365,
+    "advisoryWarnDays": 180,
+    "note": "A pull request fails when an active record's lastVerifiedAt is in the future or older than hardFailDays. The scheduled freshness report warns at advisoryWarnDays so records are refreshed before they can block a release."
+  },
+  "assets": {
+    "maxByteLength": 262144,
+    "maxDimension": 1024,
+    "minDimension": 16,
+    "allowedMimeTypes": ["image/png", "image/webp", "image/jpeg"],
+    "note": "SVG and animated formats are rejected outright: they can carry active content and cannot be safely rendered from an untrusted pack."
+  },
+  "packs": {
+    "packVersion": "0.1.0",
+    "generatedAt": "2026-08-01T00:00:00.000Z",
+    "note": "Both fields are reviewed values, bumped in the same pull request that cuts a release. Deriving generatedAt from the clock would make generation non-deterministic and break the committed-output check, so the release artifact is byte-identical to what is committed on main."
+  }
+}

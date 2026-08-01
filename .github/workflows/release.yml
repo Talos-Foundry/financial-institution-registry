@@ -1,0 +1,80 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Stage the bundle without creating a release
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The full gate again, from a clean checkout. A release must never be the
+      # first place the committed output is proven reproducible.
+      - name: Validate everything
+        run: npm run ci
+
+      - name: Stage the release bundle
+        run: npm run publish:release
+
+      - name: Confirm the tag matches the committed pack version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          committed="v$(node -p "require('./config/policy.json').packs.packVersion")"
+          tag="${GITHUB_REF_NAME}"
+          if [ "$committed" != "$tag" ]; then
+            echo "tag $tag does not match config/policy.json packVersion $committed" >&2
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: country-packs
+          path: release/
+          if-no-files-found: error
+
+      - name: Create the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          zip -r "country-packs-${GITHUB_REF_NAME}.zip" . -x SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Country packs ${GITHUB_REF_NAME}. Verify downloads against SHA256SUMS. Artifacts are immutable; see docs/publishing.md for the Supabase upload and rollback sequence." \
+            "country-packs-${GITHUB_REF_NAME}.zip" \
+            SHA256SUMS
+
+      # Supabase Storage upload is deliberately not automated yet: the project,
+      # bucket, and least-privilege publisher identity are still undecided.
+      # See docs/publishing.md and docs/decisions.md.
+      - name: Remaining manual steps
+        run: |
+          {
+            echo "### Published to GitHub"
+            echo ""
+            echo "Still manual:"
+            echo "1. Upload \`release/country-packs-*/v1/<country>/<version>/\` to Supabase Storage."
+            echo "2. Verify uploaded checksums against \`release/SHA256SUMS\`."
+            echo "3. Only then overwrite \`country-packs/v1/<country>/current.json\`."
+          } >> "$GITHUB_STEP_SUMMARY"
