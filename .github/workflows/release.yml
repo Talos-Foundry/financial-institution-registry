@@ -57,11 +57,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Zip from inside the staging directory, so the archive root is v1/
+          # rather than a nested country-packs-<version>/ folder. SHA256SUMS
+          # paths are relative to that root, so `unzip && shasum -c SHA256SUMS`
+          # has to work without the consumer first cd-ing somewhere.
+          stage="$(find release -maxdepth 1 -type d -name 'country-packs-*' | head -1)"
+          if [ -z "$stage" ]; then echo "no staging directory in release/" >&2; exit 1; fi
+          ( cd "$stage" && zip -qr "${GITHUB_WORKSPACE}/release/country-packs-${GITHUB_REF_NAME}.zip" . )
+
           cd release
-          zip -r "country-packs-${GITHUB_REF_NAME}.zip" . -x SHA256SUMS
+          # Prove the shipped archive verifies exactly as a consumer would do it.
+          rm -rf verify && mkdir verify
+          unzip -q "country-packs-${GITHUB_REF_NAME}.zip" -d verify
+          ( cd verify && shasum -a 256 -c ../SHA256SUMS )
+          rm -rf verify
+
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
-            --notes "Country packs ${GITHUB_REF_NAME}. Verify downloads against SHA256SUMS. Artifacts are immutable; see docs/publishing.md for the Supabase upload and rollback sequence." \
+            --notes "Country packs ${GITHUB_REF_NAME}. Verify with: unzip the archive, then \`shasum -a 256 -c SHA256SUMS\` from the extracted root. Artifacts are immutable; see docs/publishing.md for the Supabase upload and rollback sequence." \
             "country-packs-${GITHUB_REF_NAME}.zip" \
             SHA256SUMS
 
