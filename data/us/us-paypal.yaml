@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: us-paypal
+countryCode: US
+institutionType: wallet
+# Legal name as filed on FinCEN Form 107.
+legalName: PayPal, Inc.
+displayName: PayPal
+# FinCEN lists the registrant's DBA names as "Braintree; Hyperwallet; Venmo;
+# Xoom; Paylution". Only Venmo is carried as an alias here; the others are
+# distinct products outside this registry's consumer scope.
+aliases:
+  - Venmo
+# FinCEN's registrant search publishes no per-registrant identifier in its
+# results, so there is no number to record. Registration is evidenced by
+# presence in the search cited below.
+regulatorIds: []
+website: https://www.paypal.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://www.fincen.gov/msb-registrant-search
+lastVerifiedAt: "2026-08-02"

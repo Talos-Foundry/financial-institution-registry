@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: us-cash-app
+countryCode: US
+institutionType: wallet
+# FinCEN spells the registrant "Block, Inc" without a trailing period.
+legalName: Block, Inc
+displayName: Cash App
+aliases:
+  - Block
+regulatorIds: []
+website: https://cash.app
+status: active
+successorId: null
+logo: null
+# Note the gap: FinCEN's entry for Block, Inc carries no DBA names, so the
+# federal register establishes that Block is a registered MSB but does not
+# itself connect Block to the Cash App brand. That link rests on Block's own
+# licensing disclosure, which is a supporting source, not an authoritative one.
+sourceUrls:
+  - https://www.fincen.gov/msb-registrant-search
+lastVerifiedAt: "2026-08-02"

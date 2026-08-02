@@ -31,9 +31,9 @@
         { "slug": "wells-fargo", "type": "bank", "name": "Wells Fargo", "institutionId": "us-wells-fargo", "fallbackIcon": "bank", "generic": false, "state": "ready" },
         { "slug": "capital-one", "type": "bank", "name": "Capital One", "institutionId": "us-capital-one", "fallbackIcon": "bank", "generic": false, "state": "ready" },
         { "slug": "citi", "type": "bank", "name": "Citi", "institutionId": "us-citi", "fallbackIcon": "bank", "generic": false, "state": "ready" },
-        { "slug": "paypal", "type": "ewallet", "name": "PayPal", "institutionId": "us-paypal", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
-        { "slug": "venmo", "type": "ewallet", "name": "Venmo", "institutionId": "us-venmo", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
-        { "slug": "cash-app", "type": "ewallet", "name": "Cash App", "institutionId": "us-cash-app", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
+        { "slug": "paypal", "type": "ewallet", "name": "PayPal", "institutionId": "us-paypal", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
+        { "slug": "venmo", "type": "ewallet", "name": "Venmo", "institutionId": "us-paypal", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
+        { "slug": "cash-app", "type": "ewallet", "name": "Cash App", "institutionId": "us-cash-app", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
         { "slug": "american-express", "type": "credit_card", "name": "American Express", "institutionId": "us-american-express", "fallbackIcon": "card", "generic": false, "state": "ready" },
         { "slug": "discover", "type": "credit_card", "name": "Discover", "institutionId": "us-discover", "fallbackIcon": "card", "generic": false, "state": "pending_verification" }
       ]

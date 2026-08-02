@@ -84,6 +84,33 @@
       "asset": null
     },
     {
+      "slug": "paypal",
+      "type": "ewallet",
+      "name": "PayPal",
+      "institutionId": "us-paypal",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
+      "slug": "venmo",
+      "type": "ewallet",
+      "name": "Venmo",
+      "institutionId": "us-paypal",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
+      "slug": "cash-app",
+      "type": "ewallet",
+      "name": "Cash App",
+      "institutionId": "us-cash-app",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
       "slug": "american-express",
       "type": "credit_card",
       "name": "American Express",
