@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: gb-barclays
+countryCode: GB
+institutionType: bank
+legalName: Barclays Bank UK PLC
+displayName: Barclays
+aliases:
+  - Barclays Bank
+regulatorIds:
+  - authority: FCA
+    id: "759676"
+website: https://www.barclays.co.uk
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=759676&type=Companies
+lastVerifiedAt: "2026-08-02"

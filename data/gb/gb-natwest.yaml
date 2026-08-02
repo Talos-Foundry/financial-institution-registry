@@ -1,0 +1,19 @@
+schemaVersion: 1
+id: gb-natwest
+countryCode: GB
+institutionType: bank
+# The register renders this in block capitals; recorded here in normal case.
+legalName: National Westminster Bank Plc
+displayName: NatWest
+aliases:
+  - National Westminster Bank
+regulatorIds:
+  - authority: FCA
+    id: "121878"
+website: https://www.natwest.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=121878&type=Companies
+lastVerifiedAt: "2026-08-02"

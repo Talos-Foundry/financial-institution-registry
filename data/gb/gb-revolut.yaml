@@ -1,0 +1,22 @@
+schemaVersion: 1
+id: gb-revolut
+countryCode: GB
+# The FCA register lists both Revolut Ltd (FRN 900562, e-money institution)
+# and Revolut Bank UK Ltd (FRN 981170). This record tracks the e-money entity,
+# which matches the app's 'ewallet' preset and is where UK consumer accounts
+# have historically sat. Revisit if the banking entity becomes the consumer
+# account holder.
+institutionType: wallet
+legalName: Revolut Ltd
+displayName: Revolut
+aliases: []
+regulatorIds:
+  - authority: FCA
+    id: "900562"
+website: https://www.revolut.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=900562&type=Companies
+lastVerifiedAt: "2026-08-02"

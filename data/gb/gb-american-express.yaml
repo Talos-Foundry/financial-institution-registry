@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: gb-american-express
+countryCode: GB
+# Two FCA-registered entities trade as "American Express": Services Europe
+# Limited (FRN 661836) and Payment Services Limited (FRN 484347). This record
+# tracks Services Europe, the consumer card issuer.
+institutionType: card_issuer
+legalName: American Express Services Europe Limited
+displayName: American Express
+aliases:
+  - Amex
+regulatorIds:
+  - authority: FCA
+    id: "661836"
+website: https://www.americanexpress.com/uk/
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=661836&type=Companies
+lastVerifiedAt: "2026-08-02"

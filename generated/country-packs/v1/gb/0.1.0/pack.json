@@ -37,6 +37,96 @@
       "brandId": null,
       "fallbackIcon": "card",
       "asset": null
+    },
+    {
+      "slug": "barclays",
+      "type": "bank",
+      "name": "Barclays",
+      "institutionId": "gb-barclays",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "hsbc-uk",
+      "type": "bank",
+      "name": "HSBC UK",
+      "institutionId": "gb-hsbc-uk",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "lloyds",
+      "type": "bank",
+      "name": "Lloyds",
+      "institutionId": "gb-lloyds",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "natwest",
+      "type": "bank",
+      "name": "NatWest",
+      "institutionId": "gb-natwest",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "santander-uk",
+      "type": "bank",
+      "name": "Santander UK",
+      "institutionId": "gb-santander-uk",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "nationwide",
+      "type": "bank",
+      "name": "Nationwide",
+      "institutionId": "gb-nationwide",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "monzo",
+      "type": "bank",
+      "name": "Monzo",
+      "institutionId": "gb-monzo",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "starling",
+      "type": "bank",
+      "name": "Starling",
+      "institutionId": "gb-starling",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "revolut",
+      "type": "ewallet",
+      "name": "Revolut",
+      "institutionId": "gb-revolut",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
+      "slug": "american-express",
+      "type": "credit_card",
+      "name": "American Express",
+      "institutionId": "gb-american-express",
+      "brandId": null,
+      "fallbackIcon": "card",
+      "asset": null
     }
   ]
 }

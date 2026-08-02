@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Authority codes a record may cite in regulatorIds, scoped by country. Wallets and card issuers that no bank regulator supervises must cite the most appropriate official registration here plus their own official site. idPattern is deliberately permissive; tighten it only with evidence of the real identifier format.",
+  "note": "Authority codes a record may cite in regulatorIds, scoped by country. Wallets and card issuers that no bank regulator supervises must cite the most appropriate official registration here plus their own official site. idPattern is deliberately permissive; tighten it only with evidence of the real identifier format. NMLS was deliberately removed as a US authority: its Consumer Access terms of use forbid extracting its data and forbid using it to build a database that is redistributed to others, which is exactly what this project does. Do not add it back, and do not cite nmlsconsumeraccess.org as a source.",
   "authorities": {
     "PH": [
       {
@@ -71,15 +71,7 @@
         "covers": ["wallet"],
         "registerUrl": "https://www.fincen.gov/msb-registrant-search",
         "idPattern": "^[0-9]{5,20}$",
-        "note": "Money services business registration. The appropriate federal citation for consumer wallets that are not banks."
-      },
-      {
-        "code": "NMLS",
-        "name": "Nationwide Multistate Licensing System",
-        "covers": ["wallet", "card_issuer"],
-        "registerUrl": "https://nmlsconsumeraccess.org/",
-        "idPattern": "^[0-9]{1,7}$",
-        "note": "State money transmitter licensing. Corroborates FinCEN registration for wallets."
+        "note": "Money services business registration, and the appropriate federal citation for consumer wallets that are not banks. Note what it does and does not mean: registration is self-filed, and FinCEN states plainly that it neither approves nor endorses any registrant. Cite it as evidence that an entity has registered, never as evidence that it is licensed or vetted."
       }
     ],
     "GB": [

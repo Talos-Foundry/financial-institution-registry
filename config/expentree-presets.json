@@ -43,16 +43,16 @@
         { "slug": "cash", "type": "cash", "name": "Cash", "institutionId": null, "fallbackIcon": "cash", "generic": true, "state": "ready" },
         { "slug": "bank-account", "type": "bank", "name": "Bank Account", "institutionId": null, "fallbackIcon": "bank", "generic": true, "state": "ready" },
         { "slug": "credit-card", "type": "credit_card", "name": "Credit Card", "institutionId": null, "fallbackIcon": "card", "generic": true, "state": "ready" },
-        { "slug": "barclays", "type": "bank", "name": "Barclays", "institutionId": "gb-barclays", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "hsbc-uk", "type": "bank", "name": "HSBC UK", "institutionId": "gb-hsbc-uk", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "lloyds", "type": "bank", "name": "Lloyds", "institutionId": "gb-lloyds", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "natwest", "type": "bank", "name": "NatWest", "institutionId": "gb-natwest", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "santander-uk", "type": "bank", "name": "Santander UK", "institutionId": "gb-santander-uk", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "nationwide", "type": "bank", "name": "Nationwide", "institutionId": "gb-nationwide", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "monzo", "type": "bank", "name": "Monzo", "institutionId": "gb-monzo", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "starling", "type": "bank", "name": "Starling", "institutionId": "gb-starling", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "revolut", "type": "ewallet", "name": "Revolut", "institutionId": "gb-revolut", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
-        { "slug": "american-express", "type": "credit_card", "name": "American Express", "institutionId": "gb-american-express", "fallbackIcon": "card", "generic": false, "state": "pending_verification" }
+        { "slug": "barclays", "type": "bank", "name": "Barclays", "institutionId": "gb-barclays", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "hsbc-uk", "type": "bank", "name": "HSBC UK", "institutionId": "gb-hsbc-uk", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "lloyds", "type": "bank", "name": "Lloyds", "institutionId": "gb-lloyds", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "natwest", "type": "bank", "name": "NatWest", "institutionId": "gb-natwest", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "santander-uk", "type": "bank", "name": "Santander UK", "institutionId": "gb-santander-uk", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "nationwide", "type": "bank", "name": "Nationwide", "institutionId": "gb-nationwide", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "monzo", "type": "bank", "name": "Monzo", "institutionId": "gb-monzo", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "starling", "type": "bank", "name": "Starling", "institutionId": "gb-starling", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "revolut", "type": "ewallet", "name": "Revolut", "institutionId": "gb-revolut", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
+        { "slug": "american-express", "type": "credit_card", "name": "American Express", "institutionId": "gb-american-express", "fallbackIcon": "card", "generic": false, "state": "ready" }
       ]
     }
   }

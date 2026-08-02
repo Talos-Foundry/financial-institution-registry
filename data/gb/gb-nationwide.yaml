@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: gb-nationwide
+countryCode: GB
+institutionType: credit_union
+legalName: Nationwide Building Society
+displayName: Nationwide
+aliases:
+  - Nationwide Building Society
+regulatorIds:
+  - authority: FCA
+    id: "106078"
+website: https://www.nationwide.co.uk
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=106078&type=Companies
+lastVerifiedAt: "2026-08-02"

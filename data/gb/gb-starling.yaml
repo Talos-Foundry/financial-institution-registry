@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: gb-starling
+countryCode: GB
+institutionType: bank
+legalName: Starling Bank Limited
+displayName: Starling
+aliases:
+  - Starling Bank
+regulatorIds:
+  - authority: FCA
+    id: "730166"
+website: https://www.starlingbank.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://register.fca.org.uk/s/search?q=730166&type=Companies
+lastVerifiedAt: "2026-08-02"
