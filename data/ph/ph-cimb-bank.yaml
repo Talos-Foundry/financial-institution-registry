@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: ph-cimb-bank
+countryCode: PH
+institutionType: bank
+# Legal name as it appears in the BSP directory of supervised institutions.
+legalName: CIMB Bank Philippines Inc.
+displayName: CIMB Bank
+aliases:
+  - CIMB
+# BSP's public directory publishes no per-institution licence number, so
+# there is no regulator identifier to record. Supervision is evidenced by
+# presence in the directory cited below.
+regulatorIds: []
+website: https://www.cimbbank.com.ph
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://www.bsp.gov.ph/SitePages/FinancialStability/DirBanksFIList.aspx
+lastVerifiedAt: "2026-08-02"

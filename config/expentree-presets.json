@@ -5,20 +5,20 @@
     "PH": {
       "presets": [
         { "slug": "cash", "type": "cash", "name": "Cash", "institutionId": null, "fallbackIcon": "cash", "generic": true, "state": "ready" },
-        { "slug": "gcash", "type": "ewallet", "name": "GCash", "institutionId": "ph-gcash", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
-        { "slug": "maya", "type": "ewallet", "name": "Maya", "institutionId": "ph-maya", "fallbackIcon": "wallet", "generic": false, "state": "pending_verification" },
-        { "slug": "maribank", "type": "bank", "name": "MariBank", "institutionId": "ph-maribank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "bdo", "type": "bank", "name": "BDO", "institutionId": "ph-bdo", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "landbank", "type": "bank", "name": "LANDBANK", "institutionId": "ph-landbank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "bpi", "type": "bank", "name": "BPI", "institutionId": "ph-bpi", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "metrobank", "type": "bank", "name": "Metrobank", "institutionId": "ph-metrobank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "unionbank", "type": "bank", "name": "UnionBank", "institutionId": "ph-unionbank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "security-bank", "type": "bank", "name": "Security Bank", "institutionId": "ph-security-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "rcbc", "type": "bank", "name": "RCBC", "institutionId": "ph-rcbc", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "pnb", "type": "bank", "name": "PNB", "institutionId": "ph-pnb", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "gotyme-bank", "type": "bank", "name": "GoTyme Bank", "institutionId": "ph-gotyme-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "cimb-bank", "type": "bank", "name": "CIMB Bank", "institutionId": "ph-cimb-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" },
-        { "slug": "china-bank", "type": "bank", "name": "China Bank", "institutionId": "ph-china-bank", "fallbackIcon": "bank", "generic": false, "state": "pending_verification" }
+        { "slug": "gcash", "type": "ewallet", "name": "GCash", "institutionId": "ph-gcash", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
+        { "slug": "maya", "type": "ewallet", "name": "Maya", "institutionId": "ph-maya", "fallbackIcon": "wallet", "generic": false, "state": "ready" },
+        { "slug": "maribank", "type": "bank", "name": "MariBank", "institutionId": "ph-maribank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "bdo", "type": "bank", "name": "BDO", "institutionId": "ph-bdo", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "landbank", "type": "bank", "name": "LANDBANK", "institutionId": "ph-landbank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "bpi", "type": "bank", "name": "BPI", "institutionId": "ph-bpi", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "metrobank", "type": "bank", "name": "Metrobank", "institutionId": "ph-metrobank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "unionbank", "type": "bank", "name": "UnionBank", "institutionId": "ph-unionbank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "security-bank", "type": "bank", "name": "Security Bank", "institutionId": "ph-security-bank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "rcbc", "type": "bank", "name": "RCBC", "institutionId": "ph-rcbc", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "pnb", "type": "bank", "name": "PNB", "institutionId": "ph-pnb", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "gotyme-bank", "type": "bank", "name": "GoTyme Bank", "institutionId": "ph-gotyme-bank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "cimb-bank", "type": "bank", "name": "CIMB Bank", "institutionId": "ph-cimb-bank", "fallbackIcon": "bank", "generic": false, "state": "ready" },
+        { "slug": "china-bank", "type": "bank", "name": "China Bank", "institutionId": "ph-china-bank", "fallbackIcon": "bank", "generic": false, "state": "ready" }
       ]
     },
     "US": {

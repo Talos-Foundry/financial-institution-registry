@@ -1,0 +1,19 @@
+schemaVersion: 1
+id: ph-gcash
+countryCode: PH
+institutionType: wallet
+# GCash is the consumer brand; G-Xchange, Incorporated (GXI) is the BSP-listed
+# e-money issuer that operates it.
+legalName: G-Xchange, Incorporated
+displayName: GCash
+aliases:
+  - GXI
+regulatorIds: []
+website: https://www.gcash.com
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://www.bsp.gov.ph/Lists/Directories/Attachments/7/EMI.pdf
+  - https://www.bsp.gov.ph/SitePages/FinancialStability/DirBanksFIList.aspx
+lastVerifiedAt: "2026-08-02"

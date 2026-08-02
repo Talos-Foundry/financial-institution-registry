@@ -19,6 +19,132 @@
       "brandId": null,
       "fallbackIcon": "cash",
       "asset": null
+    },
+    {
+      "slug": "gcash",
+      "type": "ewallet",
+      "name": "GCash",
+      "institutionId": "ph-gcash",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
+      "slug": "maya",
+      "type": "ewallet",
+      "name": "Maya",
+      "institutionId": "ph-maya",
+      "brandId": null,
+      "fallbackIcon": "wallet",
+      "asset": null
+    },
+    {
+      "slug": "maribank",
+      "type": "bank",
+      "name": "MariBank",
+      "institutionId": "ph-maribank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "bdo",
+      "type": "bank",
+      "name": "BDO",
+      "institutionId": "ph-bdo",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "landbank",
+      "type": "bank",
+      "name": "LANDBANK",
+      "institutionId": "ph-landbank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "bpi",
+      "type": "bank",
+      "name": "BPI",
+      "institutionId": "ph-bpi",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "metrobank",
+      "type": "bank",
+      "name": "Metrobank",
+      "institutionId": "ph-metrobank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "unionbank",
+      "type": "bank",
+      "name": "UnionBank",
+      "institutionId": "ph-unionbank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "security-bank",
+      "type": "bank",
+      "name": "Security Bank",
+      "institutionId": "ph-security-bank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "rcbc",
+      "type": "bank",
+      "name": "RCBC",
+      "institutionId": "ph-rcbc",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "pnb",
+      "type": "bank",
+      "name": "PNB",
+      "institutionId": "ph-pnb",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "gotyme-bank",
+      "type": "bank",
+      "name": "GoTyme Bank",
+      "institutionId": "ph-gotyme-bank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "cimb-bank",
+      "type": "bank",
+      "name": "CIMB Bank",
+      "institutionId": "ph-cimb-bank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "china-bank",
+      "type": "bank",
+      "name": "China Bank",
+      "institutionId": "ph-china-bank",
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
     }
   ]
 }

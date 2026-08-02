@@ -1,0 +1,17 @@
+schemaVersion: 1
+id: ph-maya
+countryCode: PH
+institutionType: wallet
+legalName: Maya Philippines, Incorporated
+displayName: Maya
+aliases:
+  - PayMaya
+regulatorIds: []
+website: https://www.maya.ph
+status: active
+successorId: null
+logo: null
+sourceUrls:
+  - https://www.bsp.gov.ph/Lists/Directories/Attachments/7/EMI.pdf
+  - https://www.bsp.gov.ph/SitePages/FinancialStability/DirBanksFIList.aspx
+lastVerifiedAt: "2026-08-02"
