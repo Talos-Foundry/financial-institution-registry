@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUNTRY_CODES, loadAuthorities, loadCountries, loadPolicy, loadPresets } from "../src/config.ts";
+import { countryCodes, loadAuthorities, loadCountries, loadPolicy, loadPresets } from "../src/config.ts";
 import { buildPacks } from "../src/packs.ts";
 import { PATHS } from "../src/paths.ts";
 import { validateAll } from "../src/validate.ts";
@@ -30,7 +30,7 @@ describe("the committed repository", () => {
   it("declares metadata and at least one authority for every country", () => {
     const countries = loadCountries();
     const authorities = loadAuthorities();
-    for (const code of COUNTRY_CODES) {
+    for (const code of countryCodes()) {
       expect(countries[code], `missing country metadata for ${code}`).toBeDefined();
       expect(authorities[code]?.length ?? 0, `no authorities for ${code}`).toBeGreaterThan(0);
     }
@@ -38,15 +38,15 @@ describe("the committed repository", () => {
 
   it("ships every curated preset named in the handoff", () => {
     const presets = loadPresets();
-    expect(presets.PH.map((preset) => preset.name)).toEqual([
+    expect((presets.PH ?? []).map((preset) => preset.name)).toEqual([
       "Cash", "GCash", "Maya", "MariBank", "BDO", "LANDBANK", "BPI", "Metrobank",
       "UnionBank", "Security Bank", "RCBC", "PNB", "GoTyme Bank", "CIMB Bank", "China Bank",
     ]);
-    expect(presets.US.map((preset) => preset.name)).toEqual([
+    expect((presets.US ?? []).map((preset) => preset.name)).toEqual([
       "Cash", "Bank Account", "Credit Card", "Chase", "Bank of America", "Wells Fargo",
       "Capital One", "Citi", "PayPal", "Venmo", "Cash App", "American Express", "Discover",
     ]);
-    expect(presets.GB.map((preset) => preset.name)).toEqual([
+    expect((presets.GB ?? []).map((preset) => preset.name)).toEqual([
       "Cash", "Bank Account", "Credit Card", "Barclays", "HSBC UK", "Lloyds", "NatWest",
       "Santander UK", "Nationwide", "Monzo", "Starling", "Revolut", "American Express",
     ]);
@@ -56,8 +56,8 @@ describe("the committed repository", () => {
     const presets = loadPresets();
     const { files } = buildPacks();
 
-    for (const code of COUNTRY_CODES) {
-      const ready = presets[code].filter((preset) => preset.state === "ready").map((p) => p.slug);
+    for (const code of countryCodes()) {
+      const ready = (presets[code] ?? []).filter((preset) => preset.state === "ready").map((p) => p.slug);
       const pack = JSON.parse(
         files.get(`v1/${code.toLowerCase()}/${loadPolicy().packs.packVersion}/pack.json`)!.toString("utf8"),
       ) as { accountPresets: Array<{ slug: string }> };

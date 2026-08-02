@@ -1,4 +1,12 @@
-export type CountryCode = "PH" | "US" | "GB";
+/**
+ * ISO 3166-1 alpha-2, uppercase.
+ *
+ * Deliberately not a union of the countries covered today. The set of countries
+ * lives in config/countries.json and is enforced by the validator, so adding one
+ * is a data change a contributor can make, not an edit to the type system, the
+ * schemas, and the tests.
+ */
+export type CountryCode = string;
 
 export type InstitutionType = "bank" | "credit_union" | "wallet" | "card_issuer";
 
@@ -47,13 +55,20 @@ export type CountryPackV1 = {
   packVersion: string;
   generatedAt: string;
   countryCode: CountryCode;
-  locale: "en-PH" | "en-US" | "en-GB";
+  /** BCP 47 language tag, e.g. "en-PH". */
+  locale: string;
   currency: {
-    code: "PHP" | "USD" | "GBP";
-    symbol: "₱" | "$" | "£";
-    minorUnitDigits: 2;
+    /** ISO 4217 alpha-3, e.g. "PHP". */
+    code: string;
+    symbol: string;
+    /**
+     * Not always 2. JPY has 0 and KWD has 3, so a consumer must format from
+     * this value rather than assuming cents.
+     */
+    minorUnitDigits: number;
   };
-  defaultTimezone: "Asia/Manila" | "America/New_York" | "Europe/London";
+  /** IANA timezone identifier. A fallback only; apps confirm with the user. */
+  defaultTimezone: string;
   accountPresets: Array<{
     slug: string;
     type: PresetType;

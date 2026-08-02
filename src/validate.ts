@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import {
-  COUNTRY_CODES,
+  COUNTRY_CODE_PATTERN,
+  countryCodes,
   countryDir,
   loadAuthorities,
   loadCountries,
@@ -62,12 +63,39 @@ export function validateAll(options: ValidateOptions = {}): Issue[] {
   const presets = options.presets ?? loadPresets();
   const policy = loadPolicy();
 
-  for (const code of COUNTRY_CODES) {
-    if (!countries[code]) error("config/countries.json", `missing country metadata for ${code}`);
+  const declared = countryCodes();
+  if (declared.length === 0) {
+    error("config/countries.json", "no countries are declared");
+  }
+
+  for (const code of declared) {
+    if (!COUNTRY_CODE_PATTERN.test(code)) {
+      error("config/countries.json", `"${code}" is not an uppercase ISO 3166-1 alpha-2 code`);
+    }
+    const meta = countries[code];
+    if (!meta) {
+      error("config/countries.json", `missing country metadata for ${code}`);
+      continue;
+    }
     if (!authorities[code]?.length) {
       error("config/authorities.json", `no authorities declared for ${code}`);
     }
+    // A locale that disagrees with its country silently mis-formats every
+    // amount and date a consuming app renders for that pack.
+    if (!meta.locale.endsWith(`-${code}`)) {
+      error("config/countries.json", `${code}: locale "${meta.locale}" does not end in -${code}`);
+    }
+    if (!/^[A-Z]{3}$/.test(meta.currency.code)) {
+      error("config/countries.json", `${code}: currency "${meta.currency.code}" is not ISO 4217`);
+    }
+    if (!Number.isInteger(meta.currency.minorUnitDigits) || meta.currency.minorUnitDigits < 0 || meta.currency.minorUnitDigits > 4) {
+      error("config/countries.json", `${code}: minorUnitDigits must be an integer 0-4`);
+    }
+    if (!meta.defaultTimezone.includes("/")) {
+      error("config/countries.json", `${code}: "${meta.defaultTimezone}" is not an IANA timezone`);
+    }
   }
+
   for (const code of unknownPresetCountries()) {
     error("config/expentree-presets.json", `unknown country code: ${code}`);
   }
@@ -86,6 +114,19 @@ export function validateAll(options: ValidateOptions = {}): Issue[] {
       continue;
     }
     schemaValid.push(loaded);
+  }
+
+  // The schema only checks that a country code is well-formed. Membership of
+  // the registry is a config decision, so it is enforced here — this is what
+  // replaced the closed enum the schema used to carry.
+  const declaredSet = new Set(declared);
+  for (const { record, relativePath } of schemaValid) {
+    if (!declaredSet.has(record.countryCode)) {
+      error(
+        relativePath,
+        `country ${record.countryCode} is not declared in config/countries.json; add it there before adding records`,
+      );
+    }
   }
 
   checkFilePlacement(schemaValid, error);
@@ -132,7 +173,7 @@ function checkUniqueness(records: LoadedRecord[], error: Report): void {
     }
   }
 
-  for (const code of COUNTRY_CODES) {
+  for (const code of countryCodes()) {
     const inCountry = records.filter((loaded) => loaded.record.countryCode === code);
 
     // Display names and aliases share one namespace: an alias that collides
@@ -290,7 +331,7 @@ function checkProvenance(
 }
 
 function checkLogoRecords(records: LoadedRecord[], error: Report): void {
-  for (const code of COUNTRY_CODES) {
+  for (const code of countryCodes()) {
     const seenOutputPaths = new Map<string, string>();
     for (const { record, relativePath } of records) {
       if (record.countryCode !== code || record.logo === null) continue;
@@ -350,7 +391,7 @@ function checkPresets(
   const byId = indexById(records);
   const where = "config/expentree-presets.json";
 
-  for (const code of COUNTRY_CODES) {
+  for (const code of countryCodes()) {
     const entries = presets[code] ?? [];
     if (entries.length === 0) {
       error(where, `${code} has no presets; every pack needs at least one`);

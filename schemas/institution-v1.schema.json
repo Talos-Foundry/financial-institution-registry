@@ -28,11 +28,13 @@
     "id": {
       "description": "Stable kebab-case identifier namespaced by country. Never changes when the display name changes.",
       "type": "string",
-      "pattern": "^(ph|us|gb)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "pattern": "^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
       "maxLength": 64
     },
     "countryCode": {
-      "enum": ["PH", "US", "GB"]
+      "description": "ISO 3166-1 alpha-2. The schema checks the shape; the validator checks that the country is declared in config/countries.json.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
     },
     "institutionType": {
       "enum": ["bank", "credit_union", "wallet", "card_issuer"]
@@ -93,7 +95,7 @@
     "successorId": {
       "description": "Required when status is merged. Points at the surviving institution record.",
       "type": ["string", "null"],
-      "pattern": "^(ph|us|gb)-[a-z0-9]+(-[a-z0-9]+)*$"
+      "pattern": "^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "logo": {
       "type": ["object", "null"],
@@ -114,7 +116,7 @@
         "sourcePath": {
           "description": "Repository-relative path under assets/source/. No absolute paths, no traversal.",
           "type": "string",
-          "pattern": "^assets/source/(ph|us|gb)/[a-z0-9][a-z0-9._-]*\\.(png|webp|jpg|jpeg)$",
+          "pattern": "^assets/source/[a-z]{2}/[a-z0-9][a-z0-9._-]*\\.(png|webp|jpg|jpeg)$",
           "maxLength": 200
         },
         "outputPath": {

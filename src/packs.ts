@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
-import { COUNTRY_CODES, countryDir, loadCountries, loadPolicy, loadPresets } from "./config.ts";
+import { countryCodes, countryDir, loadCountries, loadPolicy, loadPresets } from "./config.ts";
 import { sha256Bytes } from "./hash.ts";
 import { probeImage } from "./image.ts";
 import { toCanonicalJson } from "./json.ts";
@@ -24,7 +24,7 @@ export type BuildResult = {
 
 /** Strips the country prefix from an institution id to form its brand id. */
 function brandIdFor(institutionId: string): string {
-  return institutionId.replace(/^(ph|us|gb)-/, "");
+  return institutionId.replace(/^[a-z]{2}-/, "");
 }
 
 /**
@@ -52,7 +52,7 @@ export function buildPacks(options: BuildOptions = {}): BuildResult {
   const records = options.records ?? loadRecords().records;
   const byId = indexById(records);
 
-  for (const code of COUNTRY_CODES) {
+  for (const code of countryCodes()) {
     const meta = countries[code];
     if (!meta) {
       error("config/countries.json", `cannot generate ${code}: no country metadata`);

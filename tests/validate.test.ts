@@ -141,6 +141,31 @@ describe("authority mapping", () => {
   });
 });
 
+describe("country membership", () => {
+  // The schema deliberately accepts any well-formed ISO code so that adding a
+  // country is a config change. This is the check that keeps that from meaning
+  // "any two letters will do".
+  it("rejects a record whose country is not declared in config", () => {
+    const record = makeRecord({ id: "fr-example-bank", countryCode: "FR" });
+    const misfiled = { ...loaded(record), relativePath: "data/fr/fr-example-bank.yaml" };
+    expect(hasError(check([misfiled]), "not declared in config/countries.json")).toBe(true);
+  });
+
+  it("accepts any declared country without a code change", () => {
+    for (const code of ["PH", "US", "GB"]) {
+      const dir = code.toLowerCase();
+      const record = makeRecord({
+        id: `${dir}-declared-bank`,
+        countryCode: code,
+        displayName: `Declared Bank ${code}`,
+        sourceUrls: ["https://example.gov/register"],
+      });
+      const placed = { ...loaded(record), relativePath: `data/${dir}/${dir}-declared-bank.yaml` };
+      expect(errorsOf(check([placed]))).toEqual([]);
+    }
+  });
+});
+
 describe("file placement", () => {
   it("rejects a record filed under the wrong country directory", () => {
     const record = makeRecord({ id: "ph-example-bank", countryCode: "PH" });

@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse as parseYaml } from "yaml";
-import { COUNTRY_CODES, countryDir } from "./config.ts";
 import { PATHS, REPO_ROOT } from "./paths.ts";
 import { byCodePoint } from "./text.ts";
 import type { CountryCode, InstitutionV1, LoadedRecord } from "./types.ts";
@@ -20,9 +19,17 @@ export function loadRecords(): RecordLoadResult {
   const records: LoadedRecord[] = [];
   const parseErrors: RecordLoadResult["parseErrors"] = [];
 
-  for (const code of COUNTRY_CODES) {
-    const dir = join(PATHS.data, countryDir(code));
-    if (!existsSync(dir)) continue;
+  // Scans every directory under data/, not only the declared countries. A
+  // record filed under an undeclared country must reach the validator to be
+  // reported; skipping the directory would silently ignore it instead.
+  if (!existsSync(PATHS.data)) return { records, parseErrors };
+  const dirs = readdirSync(PATHS.data, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort(byCodePoint);
+
+  for (const dirName of dirs) {
+    const dir = join(PATHS.data, dirName);
 
     const files = readdirSync(dir)
       .filter((name) => name.endsWith(".yaml") || name.endsWith(".yml"))
