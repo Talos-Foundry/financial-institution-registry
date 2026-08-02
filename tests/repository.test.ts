@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUNTRY_CODES, loadAuthorities, loadCountries, loadPresets } from "../src/config.ts";
+import { COUNTRY_CODES, loadAuthorities, loadCountries, loadPolicy, loadPresets } from "../src/config.ts";
 import { buildPacks } from "../src/packs.ts";
 import { PATHS } from "../src/paths.ts";
 import { validateAll } from "../src/validate.ts";
@@ -59,7 +59,7 @@ describe("the committed repository", () => {
     for (const code of COUNTRY_CODES) {
       const ready = presets[code].filter((preset) => preset.state === "ready").map((p) => p.slug);
       const pack = JSON.parse(
-        files.get(`v1/${code.toLowerCase()}/0.1.0/pack.json`)!.toString("utf8"),
+        files.get(`v1/${code.toLowerCase()}/${loadPolicy().packs.packVersion}/pack.json`)!.toString("utf8"),
       ) as { accountPresets: Array<{ slug: string }> };
       expect(pack.accountPresets.map((preset) => preset.slug)).toEqual(ready);
     }

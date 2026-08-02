@@ -11,6 +11,8 @@ aliases:
 # there is no regulator identifier to record. Supervision is evidenced by
 # presence in the directory cited below.
 regulatorIds: []
+# Resolves globally (66.198.139.76) but refuses connections from outside PH,
+# so the host is live and simply not reachable from every network.
 website: https://www.chinabank.com.ph
 status: active
 successorId: null

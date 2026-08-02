@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "countryCode": "PH",
-  "packVersion": "0.1.0",
-  "path": "v1/ph/0.1.0/pack.json",
-  "sha256": "7a2078308b740ae8e68d86695721ffe2a86e9f6dd5eab1054817d5adfd4de656"
+  "packVersion": "0.1.1",
+  "path": "v1/ph/0.1.1/pack.json",
+  "sha256": "6f0166be5c922c9f7bd250ed7d482e479fec880f7f482d0019ced33f1ffa8107"
 }

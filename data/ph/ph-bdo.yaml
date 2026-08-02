@@ -11,6 +11,8 @@ aliases:
 # there is no regulator identifier to record. Supervision is evidenced by
 # presence in the directory cited below.
 regulatorIds: []
+# HTTPS confirmed: the host presents an Extended Validation certificate naming
+# O=BDO Unibank, Inc., L=Makati, C=PH, which matches this record's legalName.
 website: https://www.bdo.com.ph
 status: active
 successorId: null

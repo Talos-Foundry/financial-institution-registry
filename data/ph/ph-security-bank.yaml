@@ -11,7 +11,13 @@ aliases:
 # there is no regulator identifier to record. Supervision is evidenced by
 # presence in the directory cited below.
 regulatorIds: []
-website: https://www.securitybank.com.ph
+# BSP's directory lists www.securitybank.com.ph, but that host CNAMEs to
+# "securitybank.com.securitybank.com.ph" — a relative name the zone appended its
+# own suffix to — and resolves nowhere, confirmed against 8.8.8.8 and 1.1.1.1.
+# The evident intended target is securitybank.com, which serves the live site.
+# Recorded here so a published pack does not ship a dead link. The certificate
+# is domain-validated, so it proves domain control but not company ownership.
+website: https://www.securitybank.com
 status: active
 successorId: null
 logo: null

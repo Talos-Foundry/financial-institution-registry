@@ -109,6 +109,49 @@ Still to decide: the Supabase project and bucket, the public-read policy, and
 the CI publisher identity — which must be scoped to write only the
 `country-packs/` prefix. See [publishing.md](publishing.md).
 
+## Resolved at first data review (2026-08-02)
+
+Nine calls were flagged before the v0.1.0 release. Three were resolved with
+evidence, one changed a record, one changed the catalog, and four stand as
+originally decided.
+
+**Consumer brands whose issuing entity is another record get a preset, not a
+record.** Venmo is a DBA of PayPal, Inc. per FinCEN, so the Venmo preset points
+at `us-paypal`. Discover Bank merged into Capital One, N.A., so the Discover
+preset points at `us-capital-one`. Both ship the name a user recognises while
+the records stay factually true about who the legal entity is. This is why no
+brand-level preset mechanism was built: the existing `institutionId` link
+already expresses it, and two presets may share one institution.
+
+**Empty `regulatorIds` stands, for PH and the US wallets.** Neither BSP's
+directory nor FinCEN's registrant search publishes a per-entity public
+identifier. The only candidates are internal database keys, which no one could
+independently check. An absent identifier is honest; a fabricated-looking one
+is not.
+
+**Revolut stays on the e-money entity.** Both `Revolut Ltd` (FRN 900562) and
+`Revolut Bank UK Ltd` (FRN 981170) are authorised, so the register cannot settle
+which entity a given consumer holds. The e-money entity matches the app's
+`ewallet` preset and is the long-standing consumer entity. If the banking entity
+becomes the account holder, that is a new record and a preset repoint — the same
+move as Discover, not a schema change.
+
+**Three PH websites were checked properly rather than asserted.** BDO presents an
+Extended Validation certificate naming `O=BDO Unibank, Inc.`, which is stronger
+confirmation than the original claim. China Bank resolves globally and merely
+refuses connections from outside the Philippines. Security Bank was a genuine
+defect: the host BSP lists resolves nowhere, against multiple public resolvers,
+and the record now carries the working domain with the reasoning attached.
+
+**NMLS stays barred.** The reading of its terms was mine, not a lawyer's, and it
+should still get a legal eye. It stands because the risk is asymmetric: FinCEN
+already covers the same records federally, so excluding NMLS costs almost
+nothing, while being wrong the other way means violating the terms of a source
+on a publicly redistributed dataset.
+
+**Normalised legal names and the ignored BSP `Status` field stand as decided,**
+both documented at their point of use.
+
 ## Added beyond the handoff
 
 **Preset lifecycle (`state: ready | pending_verification`).** The handoff

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sha256Bytes } from "../src/hash.ts";
 import { probeImage } from "../src/image.ts";
+import { loadPolicy } from "../src/config.ts";
 import { buildPacks } from "../src/packs.ts";
 import { PATHS } from "../src/paths.ts";
 import { schemaErrors } from "../src/schema.ts";
@@ -41,7 +42,11 @@ const bankPreset = (overrides: Partial<PresetConfigEntry> = {}): PresetConfigEnt
   ...overrides,
 });
 
-const PACK_PATH = "v1/ph/0.1.0/pack.json";
+// Derived from config, not hardcoded: a release bumps packVersion, and these
+// tests assert pack structure, not which version happens to be current.
+const VERSION = loadPolicy().packs.packVersion;
+const packPath = (country: string, file: string) => `v1/${country}/${VERSION}/${file}`;
+const PACK_PATH = packPath("ph", "pack.json");
 
 function phPack(files: Map<string, Buffer>): CountryPackV1 {
   return JSON.parse(files.get(PACK_PATH)!.toString("utf8")) as CountryPackV1;
@@ -65,7 +70,7 @@ describe("rights gating", () => {
       mimeType: "image/png",
       byteLength: realBytes.byteLength,
     });
-    expect(files.get("v1/ph/0.1.0/assets/example-bank.png")).toEqual(realBytes);
+    expect(files.get(packPath("ph", "assets/example-bank.png"))).toEqual(realBytes);
   });
 
   it("never emits an asset that only has permission_required", () => {
@@ -79,7 +84,7 @@ describe("rights gating", () => {
     expect(preset.asset).toBeNull();
     expect(preset.brandId).toBeNull();
     expect(preset.fallbackIcon).toBe("bank");
-    expect(files.has("v1/ph/0.1.0/assets/example-bank.png")).toBe(false);
+    expect(files.has(packPath("ph", "assets/example-bank.png"))).toBe(false);
     expect(issues.filter((issue) => issue.level === "error")).toEqual([]);
   });
 
@@ -160,7 +165,7 @@ describe("pack contents", () => {
       presets: minimalPresets({ PH: [bankPreset()] }),
     });
 
-    const sums = files.get("v1/ph/0.1.0/SHA256SUMS")!.toString("utf8").trim().split("\n");
+    const sums = files.get(packPath("ph", "SHA256SUMS"))!.toString("utf8").trim().split("\n");
     expect(sums).toHaveLength(2);
     expect(sums.some((line) => line.endsWith("  pack.json"))).toBe(true);
     expect(sums.some((line) => line.endsWith("  assets/example-bank.png"))).toBe(true);
@@ -185,7 +190,7 @@ describe("pack contents", () => {
   it("emits packs that satisfy the country-pack schema", () => {
     const { files } = buildPacks({ presets: minimalPresets() });
     for (const country of ["ph", "us", "gb"]) {
-      const pack = JSON.parse(files.get(`v1/${country}/0.1.0/pack.json`)!.toString("utf8"));
+      const pack = JSON.parse(files.get(packPath(country, "pack.json"))!.toString("utf8"));
       expect(schemaErrors("country-pack-v1", pack)).toEqual([]);
     }
   });

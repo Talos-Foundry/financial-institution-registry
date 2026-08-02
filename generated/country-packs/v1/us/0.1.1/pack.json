@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": "0.1.0",
+  "packVersion": "0.1.1",
   "generatedAt": "2026-08-02T00:00:00.000Z",
   "countryCode": "US",
   "locale": "en-US",
@@ -115,6 +115,15 @@
       "type": "credit_card",
       "name": "American Express",
       "institutionId": "us-american-express",
+      "brandId": null,
+      "fallbackIcon": "card",
+      "asset": null
+    },
+    {
+      "slug": "discover",
+      "type": "credit_card",
+      "name": "Discover",
+      "institutionId": "us-capital-one",
       "brandId": null,
       "fallbackIcon": "card",
       "asset": null
