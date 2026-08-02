@@ -15,7 +15,7 @@
   },
   "packs": {
     "packVersion": "0.1.0",
-    "generatedAt": "2026-08-01T00:00:00.000Z",
+    "generatedAt": "2026-08-02T00:00:00.000Z",
     "note": "Both fields are reviewed values, bumped in the same pull request that cuts a release. Deriving generatedAt from the clock would make generation non-deterministic and break the committed-output check, so the release artifact is byte-identical to what is committed on main."
   }
 }
