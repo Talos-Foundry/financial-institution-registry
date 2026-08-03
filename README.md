@@ -1,9 +1,11 @@
 # Financial Institution Registry
 
-A provenance-first, open registry of consumer financial institutions.
-Covers 11 countries and is open to more —
-[adding one](docs/adding-a-country.md) is a config change, not a code change. It turns reviewed source
-records into immutable, versioned **country packs** that applications download.
+A provenance-first, open registry of consumer financial institutions. It turns
+reviewed source records into immutable, versioned **country packs** that
+applications download.
+
+Covers 11 countries and is open to more — [adding one](docs/adding-a-country.md)
+is a config change, not a code change.
 
 Every published institution carries an authoritative regulator or government
 source, a manual verification date, and a stable identifier that survives a
@@ -16,10 +18,11 @@ produce a generic icon, never a missing institution.
 
 ## Status
 
-The pipeline is complete and enforced in CI. **Curated institution records have
-not been entered yet** — that work requires manual verification against each
-regulator's register and is deliberately not automated.
+The pipeline is complete and enforced in CI. Record entry is deliberately not
+automated: it requires a person opening each regulator's register and confirming
+the entry.
 
+**33 institution records across 3 countries**, published as country packs v0.1.1.
 PH, US and GB carry verified records traced to the BSP, FDIC, FCA and FinCEN
 registers. The remaining eight countries ship generic presets only until records
 are entered. Curated entries awaiting verification are committed in
@@ -69,7 +72,7 @@ request.
 ## Layout
 
 ```text
-data/{ph,us,gb}/       one reviewable YAML record per institution
+data/<country>/        one reviewable YAML record per institution
 assets/source/         reviewed brand assets, by country
 assets/generic/        original fallback icons (cash, bank, wallet, card)
 config/                countries, regulator authorities, curated presets, policy
