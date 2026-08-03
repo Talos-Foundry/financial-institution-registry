@@ -4,20 +4,113 @@
     "PH": {
       "name": "Philippines",
       "locale": "en-PH",
-      "currency": { "code": "PHP", "symbol": "₱", "minorUnitDigits": 2 },
+      "currency": {
+        "code": "PHP",
+        "symbol": "₱",
+        "minorUnitDigits": 2
+      },
       "defaultTimezone": "Asia/Manila"
     },
     "US": {
       "name": "United States",
       "locale": "en-US",
-      "currency": { "code": "USD", "symbol": "$", "minorUnitDigits": 2 },
+      "currency": {
+        "code": "USD",
+        "symbol": "$",
+        "minorUnitDigits": 2
+      },
       "defaultTimezone": "America/New_York"
     },
     "GB": {
       "name": "United Kingdom",
       "locale": "en-GB",
-      "currency": { "code": "GBP", "symbol": "£", "minorUnitDigits": 2 },
+      "currency": {
+        "code": "GBP",
+        "symbol": "£",
+        "minorUnitDigits": 2
+      },
       "defaultTimezone": "Europe/London"
+    },
+    "SG": {
+      "name": "Singapore",
+      "locale": "en-SG",
+      "currency": {
+        "code": "SGD",
+        "symbol": "S$",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Asia/Singapore"
+    },
+    "HK": {
+      "name": "Hong Kong",
+      "locale": "en-HK",
+      "currency": {
+        "code": "HKD",
+        "symbol": "HK$",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Asia/Hong_Kong"
+    },
+    "JP": {
+      "name": "Japan",
+      "locale": "en-JP",
+      "currency": {
+        "code": "JPY",
+        "symbol": "¥",
+        "minorUnitDigits": 0
+      },
+      "defaultTimezone": "Asia/Tokyo"
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "locale": "en-AE",
+      "currency": {
+        "code": "AED",
+        "symbol": "AED",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Asia/Dubai"
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "locale": "en-SA",
+      "currency": {
+        "code": "SAR",
+        "symbol": "SAR",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Asia/Riyadh"
+    },
+    "CA": {
+      "name": "Canada",
+      "locale": "en-CA",
+      "currency": {
+        "code": "CAD",
+        "symbol": "$",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "America/Toronto"
+    },
+    "AU": {
+      "name": "Australia",
+      "locale": "en-AU",
+      "currency": {
+        "code": "AUD",
+        "symbol": "$",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Australia/Sydney"
+    },
+    "IT": {
+      "name": "Italy",
+      "locale": "en-IT",
+      "currency": {
+        "code": "EUR",
+        "symbol": "€",
+        "minorUnitDigits": 2
+      },
+      "defaultTimezone": "Europe/Rome"
     }
-  }
+  },
+  "note": "Country metadata. Adding a country here, with authorities and presets, is all the code requires — there is no enum to edit. minorUnitDigits is not always 2: JPY uses 0. Where a currency's script symbol renders unreliably across platforms, the ISO code is used as the symbol (AED, SAR) rather than risk a tofu box in a consumer app."
 }

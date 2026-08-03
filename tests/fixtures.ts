@@ -1,3 +1,4 @@
+import { countryCodes } from "../src/config.ts";
 import type {
   CountryCode,
   InstitutionV1,
@@ -46,15 +47,21 @@ const cashPreset = (): PresetConfigEntry => ({
   state: "ready",
 });
 
-/** Smallest preset config that satisfies "every country needs a pack". */
+/**
+ * Smallest preset config that satisfies "every country needs a pack".
+ *
+ * Derived from the declared countries rather than a hardcoded three, so adding
+ * a country to config never breaks the test suite — the same property the
+ * source code has.
+ */
 export function minimalPresets(
   overrides: Partial<Record<CountryCode, PresetConfigEntry[]>> = {},
 ): Record<CountryCode, PresetConfigEntry[]> {
-  return {
-    PH: overrides.PH ?? [cashPreset()],
-    US: overrides.US ?? [cashPreset()],
-    GB: overrides.GB ?? [cashPreset()],
-  };
+  const result: Record<CountryCode, PresetConfigEntry[]> = {};
+  for (const code of countryCodes()) {
+    result[code] = overrides[code] ?? [cashPreset()];
+  }
+  return result;
 }
 
 /** Fixed clock so freshness assertions never drift with the calendar. */

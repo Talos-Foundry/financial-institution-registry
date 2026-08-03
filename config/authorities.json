@@ -6,28 +6,41 @@
       {
         "code": "BSP",
         "name": "Bangko Sentral ng Pilipinas",
-        "covers": ["bank", "wallet", "card_issuer"],
+        "covers": [
+          "bank",
+          "wallet",
+          "card_issuer"
+        ],
         "registerUrl": "https://www.bsp.gov.ph/SitePages/FinancialStability/DirBanksFIList.aspx",
         "note": "Supervises banks and, through its e-money issuer and operator of payment system licences, the major consumer wallets."
       },
       {
         "code": "PDIC",
         "name": "Philippine Deposit Insurance Corporation",
-        "covers": ["bank"],
+        "covers": [
+          "bank"
+        ],
         "registerUrl": "https://www.pdic.gov.ph/list-of-banks",
         "note": "Deposit insurance membership. Corroborating source, not a substitute for BSP."
       },
       {
         "code": "CDA",
         "name": "Cooperative Development Authority",
-        "covers": ["credit_union"],
+        "covers": [
+          "credit_union"
+        ],
         "registerUrl": "https://cda.gov.ph/",
         "note": "Philippine cooperatives, including credit cooperatives, are registered with the CDA rather than the BSP."
       },
       {
         "code": "SEC-PH",
         "name": "Securities and Exchange Commission (Philippines)",
-        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
         "registerUrl": "https://www.sec.gov.ph/",
         "note": "Corporate registration. Establishes the legal entity, not financial supervision."
       }
@@ -36,7 +49,9 @@
       {
         "code": "FDIC",
         "name": "Federal Deposit Insurance Corporation",
-        "covers": ["bank"],
+        "covers": [
+          "bank"
+        ],
         "registerUrl": "https://banks.data.fdic.gov/bankfind-suite/",
         "idPattern": "^[0-9]{1,6}$",
         "note": "FDIC certificate number. Primary source for US insured banks."
@@ -44,7 +59,9 @@
       {
         "code": "NCUA",
         "name": "National Credit Union Administration",
-        "covers": ["credit_union"],
+        "covers": [
+          "credit_union"
+        ],
         "registerUrl": "https://mapping.ncua.gov/",
         "idPattern": "^[0-9]{1,5}$",
         "note": "NCUA charter number. Required before any US credit union enters the curated pack."
@@ -52,7 +69,10 @@
       {
         "code": "OCC",
         "name": "Office of the Comptroller of the Currency",
-        "covers": ["bank", "card_issuer"],
+        "covers": [
+          "bank",
+          "card_issuer"
+        ],
         "registerUrl": "https://apps.occ.gov/CAAS_CATS/",
         "idPattern": "^[0-9]{1,6}$",
         "note": "National bank charter number."
@@ -60,7 +80,10 @@
       {
         "code": "FRB",
         "name": "Federal Reserve Board (NIC)",
-        "covers": ["bank", "card_issuer"],
+        "covers": [
+          "bank",
+          "card_issuer"
+        ],
         "registerUrl": "https://www.ffiec.gov/npw",
         "idPattern": "^[0-9]{1,10}$",
         "note": "RSSD identifier. Useful for holding-company structure."
@@ -68,7 +91,9 @@
       {
         "code": "FINCEN",
         "name": "Financial Crimes Enforcement Network",
-        "covers": ["wallet"],
+        "covers": [
+          "wallet"
+        ],
         "registerUrl": "https://www.fincen.gov/msb-registrant-search",
         "idPattern": "^[0-9]{5,20}$",
         "note": "Money services business registration, and the appropriate federal citation for consumer wallets that are not banks. Note what it does and does not mean: registration is self-filed, and FinCEN states plainly that it neither approves nor endorses any registrant. Cite it as evidence that an entity has registered, never as evidence that it is licensed or vetted."
@@ -78,7 +103,12 @@
       {
         "code": "FCA",
         "name": "Financial Conduct Authority",
-        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
         "registerUrl": "https://register.fca.org.uk/",
         "idPattern": "^[0-9]{4,7}$",
         "note": "Firm Reference Number. Covers banks, building societies, credit unions, e-money institutions, and consumer credit firms."
@@ -86,7 +116,10 @@
       {
         "code": "PRA",
         "name": "Prudential Regulation Authority",
-        "covers": ["bank", "credit_union"],
+        "covers": [
+          "bank",
+          "credit_union"
+        ],
         "registerUrl": "https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate",
         "idPattern": "^[0-9]{4,7}$",
         "note": "Dual-regulated deposit takers. Shares the FCA firm reference number."
@@ -94,10 +127,148 @@
       {
         "code": "CH",
         "name": "Companies House",
-        "covers": ["bank", "credit_union", "wallet", "card_issuer"],
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
         "registerUrl": "https://find-and-update.company-information.service.gov.uk/",
         "idPattern": "^[A-Z0-9]{8}$",
         "note": "Company registration number. Establishes the legal entity, not financial supervision."
+      }
+    ],
+    "SG": [
+      {
+        "code": "MAS",
+        "name": "Monetary Authority of Singapore",
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://eservices.mas.gov.sg/fid",
+        "note": "Single regulator for banks, e-money and payment institutions. Register URL confirmed reachable 2026-08-03."
+      }
+    ],
+    "HK": [
+      {
+        "code": "HKMA",
+        "name": "Hong Kong Monetary Authority",
+        "covers": [
+          "bank",
+          "wallet"
+        ],
+        "registerUrl": "https://vpr.hkma.gov.hk/eng/regulatory-resources/registers/register-of-ais-and-lros/",
+        "note": "Register of Authorized Institutions: licensed banks, restricted licence banks and deposit-taking companies. Register URL confirmed reachable 2026-08-03."
+      },
+      {
+        "code": "DPS",
+        "name": "Hong Kong Deposit Protection Board",
+        "covers": [
+          "bank"
+        ],
+        "registerUrl": "https://www.dps.org.hk/en/",
+        "note": "Deposit protection membership. Corroborating source, not a substitute for the HKMA register."
+      }
+    ],
+    "JP": [
+      {
+        "code": "JFSA",
+        "name": "Financial Services Agency (Japan)",
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://www.fsa.go.jp/en/regulated/licensed/index.html",
+        "note": "Lists licensed financial institutions in English. Register URL confirmed reachable 2026-08-03."
+      }
+    ],
+    "AE": [
+      {
+        "code": "CBUAE",
+        "name": "Central Bank of the United Arab Emirates",
+        "covers": [
+          "bank",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://www.centralbank.ae/en/our-operations/licensing-and-supervision/",
+        "note": "Licensing and supervision of banks and payment providers. Register exists and serves TLS, but blocks scripted requests, so its contents were not read when this entry was added. A contributor must open it in a browser to verify records."
+      }
+    ],
+    "SA": [
+      {
+        "code": "SAMA",
+        "name": "Saudi Central Bank",
+        "covers": [
+          "bank",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://www.sama.gov.sa/en-US/Pages/default.aspx",
+        "note": "Supervises banks and payment companies. Register exists and serves TLS, but blocks scripted requests, so its contents were not read when this entry was added. A contributor must open it in a browser to verify records."
+      }
+    ],
+    "CA": [
+      {
+        "code": "OSFI",
+        "name": "Office of the Superintendent of Financial Institutions",
+        "covers": [
+          "bank"
+        ],
+        "registerUrl": "https://www.osfi-bsif.gc.ca/en/supervision/who-we-regulate",
+        "note": "Federally regulated financial institutions. Register URL confirmed reachable 2026-08-03."
+      },
+      {
+        "code": "CDIC",
+        "name": "Canada Deposit Insurance Corporation",
+        "covers": [
+          "bank"
+        ],
+        "registerUrl": "https://www.cdic.ca/your-coverage/list-of-members/",
+        "note": "Deposit insurance membership. Corroborating source. Register URL confirmed reachable 2026-08-03."
+      }
+    ],
+    "AU": [
+      {
+        "code": "APRA",
+        "name": "Australian Prudential Regulation Authority",
+        "covers": [
+          "bank",
+          "credit_union"
+        ],
+        "registerUrl": "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions",
+        "note": "Register of authorised deposit-taking institutions, which covers banks, credit unions and building societies. Register URL confirmed reachable 2026-08-03."
+      },
+      {
+        "code": "ASIC",
+        "name": "Australian Securities and Investments Commission",
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://asic.gov.au/",
+        "note": "Company registration and financial services licensing. Register URL confirmed reachable 2026-08-03."
+      }
+    ],
+    "IT": [
+      {
+        "code": "BDI",
+        "name": "Banca d'Italia",
+        "covers": [
+          "bank",
+          "credit_union",
+          "wallet",
+          "card_issuer"
+        ],
+        "registerUrl": "https://www.bancaditalia.it/compiti/vigilanza/albi-elenchi/",
+        "note": "Registers of supervised intermediaries. Register exists and serves TLS, but blocks scripted requests, so its contents were not read when this entry was added. A contributor must open it in a browser to verify records."
       }
     ]
   }

@@ -1,7 +1,8 @@
 # Financial Institution Registry
 
-A provenance-first, open registry of consumer financial institutions for the
-Philippines, the United States, and the United Kingdom. It turns reviewed source
+A provenance-first, open registry of consumer financial institutions.
+Covers 11 countries and is open to more —
+[adding one](docs/adding-a-country.md) is a config change, not a code change. It turns reviewed source
 records into immutable, versioned **country packs** that applications download.
 
 Every published institution carries an authoritative regulator or government
@@ -19,16 +20,24 @@ The pipeline is complete and enforced in CI. **Curated institution records have
 not been entered yet** — that work requires manual verification against each
 regulator's register and is deliberately not automated.
 
-Today the generated packs contain only the generic presets (Cash, Bank Account,
-Credit Card), which are app concepts rather than regulated entities. The full
-curated catalog is committed in [`config/expentree-presets.json`](config/expentree-presets.json)
-as `pending_verification` entries; each becomes shippable when its record lands
-and is flipped to `ready`. See [docs/data-entry.md](docs/data-entry.md).
+PH, US and GB carry verified records traced to the BSP, FDIC, FCA and FinCEN
+registers. The remaining eight countries ship generic presets only until records
+are entered. Curated entries awaiting verification are committed in
+[`config/expentree-presets.json`](config/expentree-presets.json) as
+`pending_verification`; each becomes shippable when its record lands and is
+flipped to `ready`. See [docs/data-entry.md](docs/data-entry.md).
 
 ## Scope
 
 **In scope:** retail banks, credit unions and building societies, consumer
-e-wallets, and consumer card issuers, in PH, US, and GB, in English.
+e-wallets, and consumer card issuers, in English.
+
+**Countries.** Philippines, United States and United Kingdom carry verified
+institution records. Singapore, Hong Kong, Japan, UAE, Saudi Arabia, Canada,
+Australia and Italy are declared with their regulators and generic presets,
+awaiting records — contributions from people in those countries especially
+welcome. Adding a country needs no code change; see
+[docs/adding-a-country.md](docs/adding-a-country.md).
 
 **Out of scope:** worldwide bank coverage, branches and ATMs, BIN or card-number
 lookup, SWIFT/IBAN validation, exchange rates, Open Banking connectivity,
@@ -96,7 +105,8 @@ they support and fall back to their last compatible cache on anything newer.
 ## Contributing
 
 Read [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) and
-[`docs/provenance-policy.md`](docs/provenance-policy.md) first. In short:
+[`docs/provenance-policy.md`](docs/provenance-policy.md) first. Adding a whole
+country? See [`docs/adding-a-country.md`](docs/adding-a-country.md). In short:
 regulator sources establish that an institution exists and what its status is;
 institution websites establish consumer display names; search results,
 Wikipedia, and crowdsourced directories are discovery aids only and are never

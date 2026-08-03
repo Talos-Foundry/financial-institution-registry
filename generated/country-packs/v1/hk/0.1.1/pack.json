@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "0.1.1",
+  "generatedAt": "2026-08-02T00:00:00.000Z",
+  "countryCode": "HK",
+  "locale": "en-HK",
+  "currency": {
+    "code": "HKD",
+    "symbol": "HK$",
+    "minorUnitDigits": 2
+  },
+  "defaultTimezone": "Asia/Hong_Kong",
+  "accountPresets": [
+    {
+      "slug": "cash",
+      "type": "cash",
+      "name": "Cash",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "cash",
+      "asset": null
+    },
+    {
+      "slug": "bank-account",
+      "type": "bank",
+      "name": "Bank Account",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "bank",
+      "asset": null
+    },
+    {
+      "slug": "credit-card",
+      "type": "credit_card",
+      "name": "Credit Card",
+      "institutionId": null,
+      "brandId": null,
+      "fallbackIcon": "card",
+      "asset": null
+    }
+  ]
+}
